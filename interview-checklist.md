@@ -41,5 +41,7 @@ For each question, write two or three sentences in your own words, with one real
 4.
 5.
 6.
-7.83
+7."input_tokens": 43,
+    "output_tokens": 40,
+    "total_tokens": 83,
 8.

@@ -38,7 +38,7 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.It tries the call.If it fails, it waits 1 second and tries again.If it fails again, it waits 2 seconds and tries a third time.If the third try also fails, it raises GeminiAPIError.handler.py catches that error and shows the employee a friendly message instead of crashing.
+4.It tries the call.If it fails, it waits 1 second and tries again.If it fails again, it waits 2 seconds and tries a third time.If the third try also fails, it raises GeminiAPIError.handler.py catches that error     and shows the employee a friendly message instead of crashing.
 5.
 6.
 7."input_tokens": 43,

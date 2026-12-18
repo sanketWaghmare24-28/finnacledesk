@@ -147,3 +147,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Done:** Module 2 complete. Filled three functions in build_index.py (split_into_rules) and handbook_search.py (search, found_rule_ids). The desk now answers Finance questions from the company handbook using retrieval-augmented generation: searches vector index for relevant rules, gives them to Gemini as context, and shows only real rule IDs as sources. Made-up rule IDs like FIN-099 are filtered out. All tests pass. Ready for commit.
 **Decision:** Staging files and running key check before commit.
 
+## Finish (commit), 2026-12-18T16:41:15Z
+**Student said:** (commit requested with message "Module 2: answers from the handbook")
+**Done:** Verified guide-state.md and audit.md are current. Staged all files with git add -A. Key check printed no file names (exit code 1 - no matches found, which is correct). Committed 8 files: build_index.py, handbook_search.py, and 6 guide-docs files.
+**Decision:** Module 2 complete and committed.
+

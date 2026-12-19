@@ -8,7 +8,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 | # | The question | Modules that give you the answer | What to point to |
 |---|---|---|---|
-| 1 | Walk me through your architecture. Why this many parts? | 1, 3a, 3b, 6 | The chat page, the server, `handle()`, the agent and its tools; what you would not add, and why |
+ and 
 | 2 | How do you know the AI's answer is right? | 2, 6 | The rule ID quoted from the search; the code that removes a made-up rule ID; your evals |
 | 3 | What is the agent not allowed to do, and how is that enforced? | 3a, 3b, 4, 5 | The claims tool with no employee-ID input; the refusal before any AI call; the 4-call limit; the code deciding the claim; the manager's approval |
 | 4 | What happens when the model's API fails or limits you? | 1 | Three tries with a growing wait, then an apology; the Wi-Fi done check |
@@ -35,9 +35,9 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.A chat page sends each message to a FastAPI server, where handle() confirms who's asking, runs a code guard that refuses other people's claims, then passes it to a LangGraph agent. The agent lets Gemini pick between two MCP tools, search_handbook and get_my_expense_claims, and I kept it simple with no memory so each answer is quick and predictable.
 2.
-3.The agent cannot retrieve expense claims for any employee except the one who is asking, it has no way to specify an employee id 
+3.The agent cannot retrieve expense claims for any employee except the one who is asking, it has no way    specify an employee id 
 4.
 5.
 6.

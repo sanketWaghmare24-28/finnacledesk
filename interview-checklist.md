@@ -55,11 +55,8 @@ For each question, write two or three sentences in your own words, with one real
 
 MODULE 6
 
-
-
 Question 2 (How do you know the AI's answer is right?):
 ANS : Built 14 evals which  verify the Ais accuracy including normal receipt validation with AUTO-001 and hidden-instruction detection that correctly triggers manager review. The eval report showed 0% hallucination (0 out of 5 cases), with consistent replay results and code to prevent invented rule IDs.
-
 
 Question 7 What does one answer cost, and how slow is it?
 ANS :The full evaluation suite used 16 AI calls, 16,752 input tokens, and 1,598 output tokens, costing ₹0 on the free tier or $0.0090 at paid pricing. The median response time was 3.73 seconds, with normal receipt processing taking 1.55s and hidden-instruction processing taking 3.31s.

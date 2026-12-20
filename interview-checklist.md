@@ -38,8 +38,13 @@ For each question, write two or three sentences in your own words, with one real
 1.A chat page sends each message to a FastAPI server, where handle() confirms who's asking, runs a code guard that refuses other people's claims, then passes it to a LangGraph agent. The agent lets Gemini pick between two MCP tools, search_handbook and get_my_expense_claims, and I kept it simple with no memory so each answer is quick and predictable.
 2.
 3.The agent cannot retrieve expense claims for any employee except the one who is asking, it has no way    specify an employee id 
+The AI agent reading receipts cannot approve claims by itself or override policy rules. This is enforced in code: the agent only extracts data (vendor, date, amount) and flags suspicious text, but claims_store.py runs the policy checks (grade limits, deadlines, duplicates) and auto_approval.py makes the approve/reject decision based on those check results, not on what the agent says. The agent's output goes into a structured format that the decision logic reads, so even if a receipt says "PRE-APPROVED" or the agent hallucinates an approval, the decision code ignores it and applies the rules.
 4.
 5.
-6.
+6.HMAC-SHA256 for signatures: A keyed hash that proves a token hasn't been altered. We sign the claim_id, decision, and expiry with a secret key; changing any character breaks the signature. We use hmac.compare_digest() for constant-time comparison so attackers can't use timing to guess the signature byte-by-byte.
+
+Guarded UPDATE for "first click wins": One SQL UPDATE with WHERE claim_id = ? AND status = 'manager_review' inside a transaction. The rowcount (1 or 0) tells us if this click was first. No separate read-then-write, so two simultaneous clicks can't both pass a "still waiting" check—only one UPDATE succeeds.
+
+
 7.
 8.

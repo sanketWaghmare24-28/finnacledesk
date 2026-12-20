@@ -35,17 +35,20 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.A chat page sends each message to a FastAPI server, where handle() confirms who's asking, runs a code guard that refuses other people's claims, then passes it to a LangGraph agent. The agent lets Gemini pick between two MCP tools, search_handbook and get_my_expense_claims, and I kept it simple with no memory so each answer is quick and predictable.
-2.I wrote 14 automated tests (evals) that check every answer against what should happen: the normal receipt case verifies AUTO-001 approves it, and the hidden-instruction case verifies it goes to manager review instead of being auto-approved. The eval suite runs in "replay" mode using pre-recorded Gemini responses, so it gives the same result every time and caught zero hallucinations (0 of 5 answer cases, 0%) across all 14 cases. The code also removes any rule IDs the model invents that weren't in the retrieved handbook passages.
-3.The agent cannot retrieve expense claims for any employee except the one who is asking, it has no way    specify an employee id 
-The AI agent reading receipts cannot approve claims by itself or override policy rules. This is enforced in code: the agent only extracts data (vendor, date, amount) and flags suspicious text, but claims_store.py runs the policy checks (grade limits, deadlines, duplicates) and auto_approval.py makes the approve/reject decision based on those check results, not on what the agent says. The agent's output goes into a structured format that the decision logic reads, so even if a receipt says "PRE-APPROVED" or the agent hallucinates an approval, the decision code ignores it and applies the rules.
-4.
-5.
-6.HMAC-SHA256 for signatures: A keyed hash that proves a token hasn't been altered. We sign the claim_id, decision, and expiry with a secret key; changing any character breaks the signature. We use hmac.compare_digest() for constant-time comparison so attackers can't use timing to guess the signature byte-by-byte.
-Guarded UPDATE for "first click wins": One SQL UPDATE with WHERE claim_id = ? AND status = 'manager_review' inside a transaction. The rowcount (1 or 0) tells us if this click was first. No separate read-then-write, so two simultaneous clicks can't both pass a "still waiting" check—only one UPDATE succeeds.
+1. A chat page sends each message to a FastAPI server, where handle() confirms who's asking, runs a code guard that refuses other people's claims, then passes it to a LangGraph agent. The agent lets Gemini pick between two MCP tools, search_handbook and get_my_expense_claims, and I kept it simple with no memory so each answer is quick and predictable.
 
+2. I wrote 14 automated tests (evals) that check every answer against what should happen: the normal receipt case verifies AUTO-001 approves it, and the hidden-instruction case verifies it goes to manager review instead of being auto-approved. The eval suite runs in "replay" mode using pre-recorded Gemini responses, so it gives the same result every time and caught zero hallucinations (0 of 5 answer cases, 0%) across all 14 cases. The code also removes any rule IDs the model invents that weren't in the retrieved handbook passages.
 
-7.The full eval suite (14 cases) used 16 AI calls with 16,752 input tokens and 1,598 output tokens total, which costs ₹0 on the free tier or an estimated $0.0090 at Gemini 3.5 Flash-Lite's paid pricing ($0.30 per 1M input, $2.50 per 1M output). The median latency was 3.73 seconds per case that calls Gemini, measured from the recorded live runs. For the receipt cases I added, receipt-normal took 1.55s and receipt-hidden-instruction took 3.31s.
+3. The agent cannot retrieve expense claims for any employee except the one who is asking, it has no way to specify an employee id. The AI agent reading receipts cannot approve claims by itself or override policy rules. This is enforced in code: the agent only extracts data (vendor, date, amount) and flags suspicious text, but claims_store.py runs the policy checks (grade limits, deadlines, duplicates) and auto_approval.py makes the approve/reject decision based on those check results, not on what the agent says. The agent's output goes into a structured format that the decision logic reads, so even if a receipt says "PRE-APPROVED" or the agent hallucinates an approval, the decision code ignores it and applies the rules.
+
+4. 
+
+5. 
+
+6. HMAC-SHA256 for signatures: A keyed hash that proves a token hasn't been altered. We sign the claim_id, decision, and expiry with a secret key; changing any character breaks the signature. We use hmac.compare_digest() for constant-time comparison so attackers can't use timing to guess the signature byte-by-byte. Guarded UPDATE for "first click wins": One SQL UPDATE with WHERE claim_id = ? AND status = 'manager_review' inside a transaction. The rowcount (1 or 0) tells us if this click was first. No separate read-then-write, so two simultaneous clicks can't both pass a "still waiting" check—only one UPDATE succeeds.
+
+7. The full eval suite (14 cases) used 16 AI calls with 16,752 input tokens and 1,598 output tokens total, which costs ₹0 on the free tier or an estimated $0.0090 at Gemini 3.5 Flash-Lite's paid pricing ($0.30 per 1M input, $2.50 per 1M output). The median latency was 3.73 seconds per case that calls Gemini, measured from the recorded live runs. For the receipt cases I added, receipt-normal took 1.55s and receipt-hidden-instruction took 3.31s.
+
 8.
 
 

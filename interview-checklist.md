@@ -42,7 +42,6 @@ The AI agent reading receipts cannot approve claims by itself or override policy
 4.
 5.
 6.HMAC-SHA256 for signatures: A keyed hash that proves a token hasn't been altered. We sign the claim_id, decision, and expiry with a secret key; changing any character breaks the signature. We use hmac.compare_digest() for constant-time comparison so attackers can't use timing to guess the signature byte-by-byte.
-
 Guarded UPDATE for "first click wins": One SQL UPDATE with WHERE claim_id = ? AND status = 'manager_review' inside a transaction. The rowcount (1 or 0) tells us if this click was first. No separate read-then-write, so two simultaneous clicks can't both pass a "still waiting" check—only one UPDATE succeeds.
 
 

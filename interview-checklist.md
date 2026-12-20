@@ -60,3 +60,13 @@ ANS : Built 14 evals which  verify the Ais accuracy including normal receipt val
 
 Question 7 What does one answer cost, and how slow is it?
 ANS :The full evaluation suite used 16 AI calls, 16,752 input tokens, and 1,598 output tokens, costing ₹0 on the free tier or $0.0090 at paid pricing. The median response time was 3.73 seconds, with normal receipt processing taking 1.55s and hidden-instruction processing taking 3.31s.
+1.
+2.
+3.
+4.It tries the call.If it fails, it waits 1 second and tries again.If it fails again, it waits 2 seconds and tries a third time.If the third try also fails, it raises GeminiAPIError.handler.py catches that error     and shows the employee a friendly message instead of crashing.
+5.
+6.
+7."input_tokens": 43,
+    "output_tokens": 40,
+    "total_tokens": 83,
+8.
